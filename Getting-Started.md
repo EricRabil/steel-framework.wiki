@@ -199,6 +199,7 @@ The settings class is exactly what is sounds like - It stores all of the setting
 
 Settings uses multi-dimensional arrays; this is for settings structure and organization.
 An example of this is as follows
+
 	Category: General
 	Setting: Host
 	Variable: $config['general']['host'] 
