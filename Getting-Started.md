@@ -113,19 +113,23 @@ _Copy this code into ExampleView.php. All of the code you are copying will be ex
 IView is the only View interface provided by Steel. It provides two methods, __construct and render, and one constant, TEMPLATESDIR.
 
 In views, there is a special variable known as the context. The context variable is an array containing data that will be made accessible to the template file.
-__construct sets the MVCBundle and model for the view.
-render is what actually displays content to the user. You can have multiple render functions, allowing you to create something similar to multi-dimensional sub-paging. In ExampleView.php, the render function is doing the following:
-• Set the page to be rendered to example.phtml
-• Set context[‘title’] to exampleTitle
-• Set context[‘body’] to exampleMessage
-• Extract all entries in context to variables
-• This basically means that context[‘title’] will become $title
-• Render the page
-• layout.phtml will include example.phtml
-TEMPLATESDIR is simply a constant string which gives an always-correct path to the
-templates folder.
-Templates
+
+___construct_ sets the MVCBundle and model for the view.
+
+_render_ is what actually displays content to the user. You can have multiple render functions, allowing you to create something similar to multi-dimensional sub-paging. In ExampleView.php, the render function is doing the following:
+* Set the page to be rendered to example.phtml
+* Set _context[‘title’]_ to exampleTitle
+* Set _context[‘body’]_ to exampleMessage
+* Extract all entries in context to variables
+* * This basically means that context[‘title’] will become $title
+* Render the page
+(layout.phtml will include example.phtml)
+
+_TEMPLATESDIR_ is simply a constant string which gives an always-correct path to the templates folder.
+
+## Templates
 Templates are the actual (P)HTML files that we insert data into. They basically contain everything except for any dynamic data. If you’re confused by this, you will understand after reading this section.
+
 Make your template file. For the purposes of the documentation, it will be called example.phtml, but you can name it whatever you want to.
 
     <header>
