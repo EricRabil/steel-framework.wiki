@@ -15,7 +15,8 @@ And make sure that only the public directory is accessible. Going to http://loca
 
 [[https://github.com/EricRabil/steel-framework/blob/wiki-files/thisissteel.png]]
 
-If you don’t see this screen, make sure your Document Root is properly set. Making a page
+_If you don’t see this screen, make sure your Document Root is properly set. Making a page_
+
 Making a page for the first time will be a bit tedious, however after doing it for a few times it will become easier.
 (On next page)
   
