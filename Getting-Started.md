@@ -181,16 +181,24 @@ Open the BugSpray class in classes/BugSpray/BugSpray.php and make set_mvc_map lo
 _All of the code you are copying will be explained after you copy it._
 
 Let’s break down what’s actually happening here, on line 14. mvcMap is a list of MVCs that are made to be publicly accessible (via URL.) The map takes MVCIdentifiers, which are classes that store information about the MVC. The constructor for MVCIdentifier looks like this:
-public function __construct($uid, $path, $model, $view, $controller,
-$blockedMethods, $dependencies)
+
+    public function __construct($uid, $path, $model, $view, $controller, $blockedMethods, $dependencies)
+
 The key ($this->mvcMap[‘example’]) is used to determine the URL. If there was an entry titled $this->mvcMap[‘xyz’] you could access it via http://localhost/xyz
+
 The UID is a unique name for your MVC.
+
 The path is the same as your key (deprecated)
+
 The model is the name of your model file without .php
+
 The view is the name of your view file without .php
+
 The controller is the name of your controller file without .php
-blockedMethods is simply an array of methods you want to explicitly block from public access. Note that there is nothing you can do to unblock __construct or main without a patch to MVCBundle (this will not be provided.)
-dependencies is an array of files that your MVC relies on. The entries in this array must be fully qualified paths to the files you need (/full/path/to/file.php.)
+
+_blockedMethods_ is simply an array of methods you want to explicitly block from public access. Note that there is nothing you can do to unblock ___construct_ or _main_ without a patch to MVCBundle (this will not be provided.)
+
+_dependencies_ is an array of files that your MVC relies on. The entries in this array must be fully qualified paths to the files you need (/full/path/to/file.php.)
 
 You’re done!
 Now, go over to http://localhost/example and see your creation. Also take a look at
