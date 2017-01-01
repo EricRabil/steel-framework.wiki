@@ -77,20 +77,27 @@ Now, make your controller. Again, for the purposes of the documentation, this wi
 
 _Copy this code into ExampleController.php. All of the code you are copying will be explained after you copy it._
 
-IController is one of the two Controller interfaces provided by Steel. The purpose of IController is to provide the __construct and main methods. Any Controller interfaces MUST extend IController.
-The __construct method is used to set the MVCBundle, which will be explained later in the documentation. The method then uses the MVCBundle to set the model variable.
-The main method is used as a default method when no “function” is provided via the URL. It is not accessible via url. Ex:
-http://localhost/example Will trigger the main method, but
-http://localhost/example/main will not, because __construct and main are not accessible.
+IController is one of the two Controller interfaces provided by BackBones. The purpose of IController is to provide the __construct and main methods. Any Controller interfaces MUST extend IController.
+
+The ___construct_ method is used to set the MVCBundle, which will be explained later in the documentation. The method then uses the MVCBundle to set the _model_ variable.
+
+The _main_ method is used as a default method when no “function” is provided via the URL. It is not accessible via url. Ex:
+
+`http://localhost/example` Will trigger the main method, but
+`http://localhost/example/main` will not, because __construct and main are not accessible.
  
 The main method in our example is setting two variables that belong to the ExampleModel class.
+
 The params variable that is being passed to the main method contains anything in the url after the first two levels. For example,
-http://localhost/page/subpage/hey/guys/whats/up
+`http://localhost/page/subpage/hey/guys/whats/up`
 Will translate to a params variable looking like this:
-Array ( [0] => hey [1] => guys [2] => whats [3] => up )
-The ex method is called when a user goes to http://localhost/example/ex - The URL of sub- pages is determined by their function name. You cannot have multi-dimensional sub-pages (at this time) however you can use the params variable to make a system like this. This feature may be natively adopted at a later time.
-Views
-Now, make your controller. Again, for the purposes of the documentation, this will be called ExampleView.php, however it can be called whatever you want. Put this file in the views directory.
+`Array ( [0] => hey [1] => guys [2] => whats [3] => up )`
+
+The _ex_ method is called when a user goes to http://localhost/example/ex - The URL of sub-pages is determined by their function name. You cannot have multi-dimensional sub-pages (at this time) however you can use the _params_ variable to make a system like this. This feature may be natively adopted at a later time.
+
+## Views
+Now, make your controller. Again, for the purposes of the documentation, this will be called _ExampleView.php_, however it can be called whatever you want. Put this file in the views directory.
+
 Views are the UI of the application. They are the only classes that are supposed to display content.
 
     <?php
