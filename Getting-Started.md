@@ -15,12 +15,13 @@ And make sure that only the public directory is accessible. Going to http://loca
 
 [[https://github.com/EricRabil/steel-framework/blob/wiki-files/thisissteel.png]]
 
-_If you don’t see this screen, make sure your Document Root is properly set. Making a page_
+_If you don’t see this screen, make sure your **Document Root** is properly set._
+
+## Making a page
 
 Making a page for the first time will be a bit tedious, however after doing it for a few times it will become easier.
-(On next page)
-  
-Models
+
+## Models
 First, make your model. For the purposes of the documentation, this will be called ExampleModel.php, however it can be called whatever you want. Put this file in the model directory.
 
     <?php
@@ -40,10 +41,14 @@ First, make your model. For the purposes of the documentation, this will be call
 
 _Copy this code into ExampleModel.php. All of the code you are copying will be explained after you copy it._
 
-IModel is one of the two Model interfaces provided by Steel and is a good base for models. All Model interfaces MUST extend from IModel. You are welcome to your own Model interfaces.
-The $steel variable is used to give the model, view and controller access to the main Steel object.
-The __construct method is used to initialize ExampleModel and set the $steel variable.
-Controllers
+IModel is one of the two Model interfaces provided by BackBones and is a good base for models. All Model interfaces MUST extend from IModel. You are welcome to your own Model interfaces.
+
+The _$backbones_ variable is used to give the model, view and controller access to the main BackBones object.
+
+The ___construct_ method is used to initialize _ExampleModel_ and set the _$backbones_ variable.
+
+## Controllers
+
 Now, make your controller. Again, for the purposes of the documentation, this will be called ExampleController.php, however it can be called whatever you want. Put this file in the controllers directory.
 
     <?php
