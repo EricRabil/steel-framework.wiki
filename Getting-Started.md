@@ -6,10 +6,12 @@ Steel is a lightweight framework which allows for developers to have a drop-in M
 
 ## Getting Started
 To start learning the framework, setup your environment. For this, you’ll want to make sure that you have a web server installed and configurable which has mod_rewrite enabled.
-Now, download Steel and unzip it. Move it to where you would like your Document Root to be. Configure your web server to have your document root like so:
-`/path/to/steel/public`
-And make sure that only the public directory is accessible. Going to http://localhost should load
-a page that looks like this:
+
+Now, download BackBones and unzip it. Move it to where you would like your Document Root to be. Configure your web server to have your document root like so:
+
+	/path/to/backbones/public
+
+And make sure that only the public directory is accessible. Going to http://localhost should load a page that looks like this:
 
 [[https://github.com/EricRabil/steel-framework/blob/wiki-files/thisissteel.png]]
 
