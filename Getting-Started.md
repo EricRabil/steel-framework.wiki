@@ -20,20 +20,21 @@ Making a page for the first time will be a bit tedious, however after doing it f
 Models
 First, make your model. For the purposes of the documentation, this will be called ExampleModel.php, however it can be called whatever you want. Put this file in the model directory.
 
-<?php
+`<?php
 
-`class ExampleModel implements IModel {`
+class ExampleModel implements IModel {
     
-    `public $steel;`
+    public $steel;
     
-    `public $exampleTitle;`
-    `public $exampleMessage;`
+    public $exampleTitle;
+    public $exampleMessage;
 
-    `public function __construct(\BackBones\BackBones $steel) {`
-        `$this->steel = $steel;`
-    `}`
+    public function __construct(\BackBones\BackBones $steel) {
+        $this->steel = $steel;
+    }
 
-`}`
+}`
+
 _Copy this code into ExampleModel.php. All of the code you are copying will be explained after you copy it._
 
 IModel is one of the two Model interfaces provided by Steel and is a good base for models. All Model interfaces MUST extend from IModel. You are welcome to your own Model interfaces.
@@ -42,29 +43,30 @@ The __construct method is used to initialize ExampleModel and set the $steel var
 Controllers
 Now, make your controller. Again, for the purposes of the documentation, this will be called ExampleController.php, however it can be called whatever you want. Put this file in the controllers directory.
 
-`<?php`
+`<?php
 
-`class ExampleController implements IController {`
+class ExampleController implements IController {
 
-    `private $model;`
-    `private $bundle;`
+    private $model;
+    private $bundle;
 
-    `public function __construct(\Steel\MVC\MVCBundle $bundle) {`
-        `$this->bundle = $bundle;`
-        `$this->model = $this->bundle->get_model();`
-    `}`
+    public function __construct(\Steel\MVC\MVCBundle $bundle) {
+        $this->bundle = $bundle;
+        $this->model = $this->bundle->get_model();
+    }
 
-    `public function main($params) {`
-        `$this->model->exampleTitle = "HEY GUYS!";`
-        `$this->model->exampleMessage = "This is my example!";`
-    `}`
+    public function main($params) {
+        $this->model->exampleTitle = "HEY GUYS!";
+        $this->model->exampleMessage = "This is my example!";
+    }
     
-    `public function ex($params){`
-        `$this->model->exampleTitle = "This is my other example";`
-        `$this->model->exampleMessage = "This shows how you can create sub-pages.";`
-    `}`
+    public function ex($params){
+        $this->model->exampleTitle = "This is my other example";
+        $this->model->exampleMessage = "This shows how you can create sub-pages.";
+    }
 
-`}`
+}`
+
 _Copy this code into ExampleController.php. All of the code you are copying will be explained after you copy it._
 
 IController is one of the two Controller interfaces provided by Steel. The purpose of IController is to provide the __construct and main methods. Any Controller interfaces MUST extend IController.
@@ -83,28 +85,29 @@ Views
 Now, make your controller. Again, for the purposes of the documentation, this will be called ExampleView.php, however it can be called whatever you want. Put this file in the views directory.
 Views are the UI of the application. They are the only classes that are supposed to display content.
 
-`<?php`
+`<?php
 
-`class ExampleView implements IView {`
+class ExampleView implements IView {
 
-    `private $bundle;`
-    `private $model;`
-    `private $context = array();`
+    private $bundle;
+    private $model;
+    private $context = array();
 
-    `public function __construct(\Steel\MVC\MVCBundle $bundle) {`
-        `$this->bundle = $bundle;`
-        `$this->model = $this->bundle->get_model();`
-    `}`
+    public function __construct(\Steel\MVC\MVCBundle $bundle) {
+        $this->bundle = $bundle;
+        $this->model = $this->bundle->get_model();
+    }
 
-    `public function render() {`
-        `$page = 'example.phtml';`
-        `$this->context['title'] = $this->model->exampleTitle;`
-        `$this->context['body'] = $this->model->exampleMessage;`
-        `extract($this->context);`
-        `require $this::TEMPLATESDIR . '/layout.phtml';`
-    `}`
+    public function render() {
+        $page = 'example.phtml';
+        $this->context['title'] = $this->model->exampleTitle;
+        $this->context['body'] = $this->model->exampleMessage;
+        extract($this->context);
+        require $this::TEMPLATESDIR . '/layout.phtml';
+    }
 
-`}`
+}`
+
 _Copy this code into ExampleView.php. All of the code you are copying will be explained after you copy it._
 
 IView is the only View interface provided by Steel. It provides two methods, __construct and render, and one constant, TEMPLATESDIR.
@@ -125,18 +128,36 @@ Templates
 Templates are the actual (P)HTML files that we insert data into. They basically contain everything except for any dynamic data. If you’re confused by this, you will understand after reading this section.
 Make your template file. For the purposes of the documentation, it will be called example.phtml, but you can name it whatever you want to.
 
-[[https://github.com/EricRabil/steel-framework/blob/wiki-files/exampletemplate.png]]
-
-Copy this code into example.phtml. All of the code you are copying will be explained after you copy it.
+`<header>
+    <h1><?php echo $title; ?></h1>
+</header>
+<p><?php echo $body; ?></p>`
+_Copy this code into example.phtml. All of the code you are copying will be explained after you copy it._
 In the template file, you have your structure, and then you have the data being inserted. $title and $data came from the context variable, where we extracted it.
 
 Adding your MVC to Steel
 Now that you’ve created your example MVC, you need to tell Steel that it exists.
 Open the BugSpray class in classes/BugSpray/BugSpray.php and make set_mvc_map look like this (you may have to zoom in:
 
-[[https://github.com/EricRabil/steel-framework/blob/wiki-files/mvcmap.png]]
+`<?php
 
-All of the code you are copying will be explained after you copy it.
+namespace Steel;
+
+class Steel {
+
+    private $mvcMap = array();
+    private $components;
+    private $path;
+    public $config;
+    
+    private $initialized = false;
+
+    private function set_mvc_map() {
+        $this->mvcMap['index'] = new \Steel\MVC\MVCIdentifier('MVC-INDEX', 'index', 'IndexModel', 'IndexView', 'IndexController', array(), array());
+        $this->mvcMap['example'] = new \Steel\MVC\MVCIdentifier('MVC-EXAMPLE', 'example', 'ExampleModel', 'ExampleView', 'ExampleController', array(), array());
+    }`
+_All of the code you are copying will be explained after you copy it._
+
 Let’s break down what’s actually happening here, on line 14. mvcMap is a list of MVCs that are made to be publicly accessible (via URL.) The map takes MVCIdentifiers, which are classes that store information about the MVC. The constructor for MVCIdentifier looks like this:
 public function __construct($uid, $path, $model, $view, $controller,
 $blockedMethods, $dependencies)
