@@ -134,6 +134,7 @@ Make your template file. For the purposes of the documentation, it will be calle
     <p><?php echo $body; ?></p>
 
 _Copy this code into example.phtml. All of the code you are copying will be explained after you copy it._
+
 In the template file, you have your structure, and then you have the data being inserted. $title and $data came from the context variable, where we extracted it.
 
 Adding your MVC to Steel
