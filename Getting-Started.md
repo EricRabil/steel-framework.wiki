@@ -89,8 +89,11 @@ The _main_ method is used as a default method when no “function” is provided
 The main method in our example is setting two variables that belong to the ExampleModel class.
 
 The params variable that is being passed to the main method contains anything in the url after the first two levels. For example,
+
 `http://localhost/page/subpage/hey/guys/whats/up`
+
 Will translate to a params variable looking like this:
+
 `Array ( [0] => hey [1] => guys [2] => whats [3] => up )`
 
 The _ex_ method is called when a user goes to http://localhost/example/ex - The URL of sub-pages is determined by their function name. You cannot have multi-dimensional sub-pages (at this time) however you can use the _params_ variable to make a system like this. This feature may be natively adopted at a later time.
