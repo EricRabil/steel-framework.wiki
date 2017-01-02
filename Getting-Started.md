@@ -7,9 +7,9 @@ Steel is a lightweight framework which allows for developers to have a drop-in M
 ## Getting Started
 To start learning the framework, setup your environment. For this, you’ll want to make sure that you have a web server installed and configurable which has mod_rewrite enabled.
 
-Now, download BackBones and unzip it. Move it to where you would like your Document Root to be. Configure your web server to have your document root like so:
+Now, download Steel and unzip it. Move it to where you would like your Document Root to be. Configure your web server to have your document root like so:
 
-	/path/to/backbones/public
+	/path/to/steel/public
 
 And make sure that only the public directory is accessible. Going to http://localhost should load a page that looks like this:
 
@@ -33,7 +33,7 @@ First, make your model. For the purposes of the documentation, this will be call
         public $exampleTitle;
         public $exampleMessage;
 
-        public function __construct(\BackBones\BackBones $steel) {
+        public function __construct(\Steel\Steel $steel) {
             $this->steel = $steel;
         }
     
@@ -41,9 +41,9 @@ First, make your model. For the purposes of the documentation, this will be call
 
 _Copy this code into ExampleModel.php. All of the code you are copying will be explained after you copy it._
 
-IModel is one of the two Model interfaces provided by BackBones and is a good base for models. All Model interfaces MUST extend from IModel. You are welcome to your own Model interfaces.
+IModel is one of the two Model interfaces provided by Steel and is a good base for models. All Model interfaces MUST extend from IModel. You are welcome to your own Model interfaces.
 
-The _$backbones_ variable is used to give the model, view and controller access to the main BackBones object.
+The _$backbones_ variable is used to give the model, view and controller access to the main Steel object.
 
 The ___construct_ method is used to initialize _ExampleModel_ and set the _$backbones_ variable.
 
@@ -77,7 +77,7 @@ Now, make your controller. Again, for the purposes of the documentation, this wi
 
 _Copy this code into ExampleController.php. All of the code you are copying will be explained after you copy it._
 
-IController is one of the two Controller interfaces provided by BackBones. The purpose of IController is to provide the __construct and main methods. Any Controller interfaces MUST extend IController.
+IController is one of the two Controller interfaces provided by Steel. The purpose of IController is to provide the __construct and main methods. Any Controller interfaces MUST extend IController.
 
 The ___construct_ method is used to set the MVCBundle, which will be explained later in the documentation. The method then uses the MVCBundle to set the _model_ variable.
 
