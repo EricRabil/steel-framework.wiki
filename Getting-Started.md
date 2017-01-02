@@ -1,6 +1,4 @@
-# Steel 1 Beta 1 Documentation
-
-### _Note: This documentation is for a preview version of Steel - It may not be accurate in the future._
+### _Note: This documentation is for a development version of Steel - It may become outdated before I get a chance to updating it._
 
 Steel is a lightweight framework which allows for developers to have a drop-in MVC solution.
 
