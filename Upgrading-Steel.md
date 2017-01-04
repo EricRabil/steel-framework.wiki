@@ -1,0 +1,1 @@
+Upgrading Steel is (typically) very easy. All you have to do is replace the Steel folder inside of your classes folder, and re-entering your MVCMap. If there's more for you to change, it will say so in the release notes.
