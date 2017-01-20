@@ -9,8 +9,11 @@ Steel offers a PDO-oriented database system which offers easy to use prepared st
 This method is used for deleting rows from a table.
 * == The first variable is a string with the name of the table we are accessing.
 * == The second variable is an array of your deletion conditions, and is structured the following way:
-
 ⋅⋅* `['column' => 'value', 'column1' => 'value1', ...]`
+
+2. Another item
+⋅⋅* Unordered sub-list. 
+
 
 An example of accessing this method is shown below:
 
