@@ -1,17 +1,17 @@
 Steel offers a PDO-oriented database system which offers easy to use prepared statements. It has 8 methods:
 
-```__construct(  $database )
+`__construct(  $database )`
 
-delete(  $table,  $conditions = [] )
+`delete(  $table,  $conditions = [] )`
 
-insert(  $table,  $values = [] )
+`insert(  $table,  $values = [] )`
 
-prepared(  $statement,  $values = [],  $giveresults = false )
+`prepared(  $statement,  $values = [],  $giveresults = false )`
 
-query(  $query )
+`query(  $query )`
 
-select(  $table,  $conditions = [],  $columns = [] )
+`select(  $table,  $conditions = [],  $columns = [] )`
 
-update(  $table,  $updates = [],  $conditions = [] )
+`update(  $table,  $updates = [],  $conditions = [] )`
 
-get_pdo( )```
+`get_pdo( )`
