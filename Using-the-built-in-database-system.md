@@ -41,7 +41,9 @@ An example of accessing this method is shown below:
 ***
 
 `prepared(  $statement,  $values = [],  $giveresults = false )`
-This method is used when your desired action is not an existing method, but you want to use prepared statements. * * == The first variable is a string with the statement in a prepared form, an example of which is:
+
+This method is used when your desired action is not an existing method, but you want to use prepared statements.
+* == The first variable is a string with the statement in a prepared form, an example of which is:
   * `SELECT * FROM your_table WHERE your_column = ? AND your_other_column = ?;`
 * The second variable is an array of the prepared values. An example situation of which is:
   * Your $statement is `SELECT * FROM your_table WHERE your_column = ? AND your_other_column = ?;`
