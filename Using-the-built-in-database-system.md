@@ -99,5 +99,18 @@ An example of accessing this method is shown below:
 
 ***
 
+`update_all(  $table,  $updates = [] )`
+
+This method is used for updating ALL existing rows or columns in a table.
+* == The first variable is a string with the name of the table we are accessing.
+* == The second variable is an array of columns to update. An example of the array structure is:
+  * `['your_column' => 'your_new_value', 'your_other_column' => 'your_other_new_value']`
+
+An example of accessing this method is shown below:
+
+`$this->steel->database->update_all('blocked_users', ['active' => 0]);`
+
+***
+
 `get_pdo( )`
 This method is used to get the PDO variable used by the Connection class.
