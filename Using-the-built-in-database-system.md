@@ -11,6 +11,7 @@ This method is used for deleting rows from a table.
 * == The second variable is an array of your deletion conditions, and is structured the following way:
 * * `['column' => 'value', 'column1' => 'value1', ...]`
 An example of accessing this method is shown below:
+
 `$this->steel->database->delete('blocked_users', ['block_id' => 51]);`
 
 ***
