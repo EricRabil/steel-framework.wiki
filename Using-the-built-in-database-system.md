@@ -97,5 +97,7 @@ An example of accessing this method is shown below:
 
 `$this->steel->database->update('blocked_users', ['active' => 0], ['blocked_id' => 619212]);`
 
+***
+
 `get_pdo( )`
 This method is used to get the PDO variable used by the Connection class.
