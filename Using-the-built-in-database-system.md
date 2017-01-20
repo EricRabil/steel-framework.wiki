@@ -29,6 +29,7 @@ An example of accessing this method is shown below:
 ***
 
 `insert(  $table,  $values = [] )`
+
 This method is used for inserting rows into a table.
 * == The first variable is a string with the name of the table we are accessing.
 * == The second is an an array of your columns and values, structured the following way:
