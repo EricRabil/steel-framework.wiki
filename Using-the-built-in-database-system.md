@@ -59,6 +59,7 @@ An example of accessing this method is shown below:
 ***
 
 `query(  $query )`
+
 This method is used when you do not want to use the PDO prepared statements (if you are taking user input it is strongly discouraged)
 * == The first variable is a string with the query you would like to execute - it is not escaped or sanitized in any way. This is the responsibility of the app developer to do.
 
@@ -69,6 +70,7 @@ An example of accessing this method is shown below:
 ***
 
 `select(  $table,  $conditions = [],  $columns = [] )`
+
 This method is used for selecting rows from a table.
 * == The first variable is a string with the name of the table we are accessing.
 * The second variable is an array of conditions that we will be using to narrow down our search criteria. If left empty, all rows will be selected. An example of the array structure is:
@@ -83,6 +85,7 @@ An example of accessing this method is shown below:
 ***
 
 `update(  $table,  $updates = [],  $conditions = [] )`
+
 This method is used for updating existing rows or columns in a table.
 * == The first variable is a string with the name of the table we are accessing.
 * == The second variable is an array of columns to update. An example of the array structure is:
