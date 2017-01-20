@@ -113,4 +113,5 @@ An example of accessing this method is shown below:
 ***
 
 `get_pdo( )`
+
 This method is used to get the PDO variable used by the Connection class.
